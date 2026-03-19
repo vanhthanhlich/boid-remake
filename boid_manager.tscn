@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://4w5lkyg3kqdc"]
+
+[ext_resource type="Script" uid="uid://ghlbu130pdqc" path="res://boid_manager.gd" id="1_220lk"]
+
+[node name="BoidManager" type="Node2D" unique_id=843632674]
+script = ExtResource("1_220lk")

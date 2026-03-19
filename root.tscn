@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://boabwpxt11ape"]
+
+[ext_resource type="Script" uid="uid://ob0807mcrqak" path="res://root.gd" id="1_pq8q7"]
+[ext_resource type="Script" uid="uid://ghlbu130pdqc" path="res://boid_manager.gd" id="2_pyidc"]
+[ext_resource type="PackedScene" uid="uid://klxexovu606h" path="res://slider.tscn" id="3_vvh5c"]
+
+[sub_resource type="Gradient" id="Gradient_vvh5c"]
+offsets = PackedFloat32Array(0, 0.5248227, 1)
+colors = PackedColorArray(0.92730486, 0.92730486, 0.92730486, 1, 0.41843972, 0.41843972, 0.41843972, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_28aoi"]
+gradient = SubResource("Gradient_vvh5c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jnlp7"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(650, 470, 1)
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 2.5
+color_ramp = SubResource("GradientTexture1D_28aoi")
+
+[node name="root" type="Node2D" unique_id=922534210]
+script = ExtResource("1_pq8q7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=406202228]
+
+[node name="SeparationSlider" parent="CanvasLayer" unique_id=1400321125 instance=ExtResource("3_vvh5c")]
+offset_left = 64.0
+offset_top = 80.0
+offset_right = 256.0
+offset_bottom = 96.0
+max_value = 5.0
+step = 0.1
+value = 3.0
+message = "separation"
+
+[node name="AligmentSlider" parent="CanvasLayer" unique_id=473321742 instance=ExtResource("3_vvh5c")]
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 48.0
+max_value = 5.0
+step = 0.1
+value = 2.0
+message = "aligment"
+
+[node name="CohesionSlider" parent="CanvasLayer" unique_id=1095900954 instance=ExtResource("3_vvh5c")]
+offset_left = 64.0
+offset_top = 128.0
+offset_right = 256.0
+offset_bottom = 144.0
+max_value = 5.0
+step = 0.1
+value = 2.5
+message = "cohesion"
+
+[node name="BoidManager" type="Node2D" parent="." unique_id=510752251]
+unique_name_in_owner = true
+script = ExtResource("2_pyidc")
+boid_number = 50
+metadata/_custom_type_script = "uid://ghlbu130pdqc"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=305447053]
+offset_left = -88.0
+offset_top = -40.0
+offset_right = 1272.0
+offset_bottom = 744.0
+color = Color(0, 0, 0, 1)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=682969287]
+position = Vector2(576, 392)
+amount = 200
+lifetime = 20.28
+preprocess = 15.0
+process_material = SubResource("ParticleProcessMaterial_jnlp7")
+
+[connection signal="value_changed" from="CanvasLayer/SeparationSlider" to="BoidManager" method="_on_separation_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/AligmentSlider" to="BoidManager" method="_on_aligment_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/CohesionSlider" to="BoidManager" method="_on_cohesion_slider_value_changed"]

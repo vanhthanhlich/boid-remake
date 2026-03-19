@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://klxexovu606h"]
+
+[ext_resource type="Script" uid="uid://d4fo4igc27dlc" path="res://slider.gd" id="1_kiqxe"]
+[ext_resource type="Script" uid="uid://c6mchvudyvtoc" path="res://label.gd" id="2_7wwkj"]
+
+[node name="CustomSlider" type="HSlider" unique_id=447826029]
+offset_right = 216.0
+offset_bottom = 16.0
+script = ExtResource("1_kiqxe")
+message = "helo chat"
+
+[node name="Label" type="Label" parent="." unique_id=1520716601]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 86.0
+offset_bottom = 39.0
+text = "helo word"
+script = ExtResource("2_7wwkj")
+
+[connection signal="value_changed" from="." to="Label" method="_on_custom_slider_value_changed"]
